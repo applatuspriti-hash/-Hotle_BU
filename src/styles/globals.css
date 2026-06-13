@@ -1,0 +1,252 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   BU Design System — shared with BU Country Tours (parent product)
+   All var() tokens mirror global.css in bu-admin-frontend so that
+   components ported between products stay consistent.
+   ============================================================ */
+:root {
+  /* Brand Primary — BU Green */
+  --brand-primary:        #1a7d3e;
+  --brand-primary-strong: #0f5228;
+  --brand-primary-mid:    #229c4f;
+  --brand-primary-soft:   #F0FAF4;
+  --brand-primary-muted:  #EAF3EC;
+  --brand-primary-border: #B8D9C3;
+  --brand-primary-text:   #1a5c32;
+
+  /* Gold Accent */
+  --brand-gold:           #F4A827;
+  --brand-gold-soft:      rgba(244, 168, 39, 0.14);
+  --brand-gold-border:    rgba(244, 168, 39, 0.30);
+  --brand-gold-dark:      #C47F0A;
+
+  /* Neutral surfaces */
+  --bg-base:              #ffffff;
+  --bg-canvas:            #F7F8FA;
+  --bg-subtle:            #EEF2F7;
+  --bg-brand-soft:        #F0FAF4;
+
+  /* Borders */
+  --border-subtle:        #E5E9F0;
+  --border-strong:        #CBD5E1;
+
+  /* Typography */
+  --text-primary:         #0E1320;
+  --text-secondary:       #475569;
+  --text-muted:           #94A3B8;
+
+  /* Semantic */
+  --color-success:        #34862e;
+  --color-success-bg:     #E9FFE8;
+  --color-danger:         #DC2626;
+  --color-danger-bg:      #FEF2F2;
+  --color-danger-border:  #FECACA;
+  --color-warning:        #F59E0B;
+  --color-warning-bg:     #FFFBEB;
+  --color-info:           #0284C7;
+  --color-info-bg:        #E6F0F3;
+
+  /* Shadows */
+  --shadow-card:   0 1px 3px 0 rgba(14,19,32,0.06), 0 1px 2px -1px rgba(14,19,32,0.04);
+  --shadow-modal:  0 20px 60px -12px rgba(14,19,32,0.25);
+  --shadow-sidebar:0 1px 2px rgba(15,23,42,.04), 4px 0 16px rgba(15,23,42,.04);
+
+  /* Focus ring — brand green at 12% */
+  --focus-ring: 0 0 0 3px rgba(26, 125, 62, 0.12);
+}
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { font-family: 'Inter', system-ui, sans-serif; }
+
+  body {
+    @apply bg-porcelain text-ink antialiased;
+    font-size: 14px;
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-border rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--brand-primary-soft); }
+
+  * { scrollbar-width: thin; scrollbar-color: #CBD5E1 transparent; }
+
+  /* Default focus ring uses brand green */
+  :focus-visible {
+    outline: 2px solid var(--brand-primary);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* ── Typography helpers ── */
+  .stat-numeral {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .micro-label {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    @apply text-ink/40;
+  }
+
+  .page-padding {
+    @apply px-8 py-7;
+  }
+
+  /* ── Brand accent rule (replaces old gold-rule) ── */
+  .gold-rule {
+    @apply block w-8 h-px mt-2 mb-0;
+    background-color: var(--brand-gold);
+  }
+  .brand-rule {
+    @apply block w-8 h-px mt-2 mb-0;
+    background-color: var(--brand-primary);
+  }
+
+  /* ── Primary button — BU green gradient ── */
+  .btn-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 16px;
+    height: 36px;
+    border-radius: 8px;
+    border: none;
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    cursor: pointer;
+    background:
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 2px, transparent 2px, transparent 10px),
+      linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-primary-strong) 100%);
+    box-shadow: 0 3px 10px rgba(26,125,62,0.24);
+    transition: transform 140ms ease, box-shadow 140ms ease;
+  }
+  .btn-brand:hover {
+    background:
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 2px, transparent 2px, transparent 10px),
+      linear-gradient(135deg, var(--brand-primary-mid) 0%, #136632 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(26,125,62,0.34);
+  }
+  .btn-brand:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  /* ── Ghost / secondary button ── */
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 16px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-base);
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 140ms ease, background 140ms ease;
+  }
+  .btn-ghost:hover {
+    border-color: var(--brand-primary);
+    color: var(--brand-primary);
+  }
+
+  /* ── Danger / cancel button ── */
+  .btn-danger {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 16px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid var(--color-danger-border);
+    background: var(--color-danger-bg);
+    color: var(--color-danger);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 140ms ease, color 140ms ease;
+  }
+  .btn-danger:hover {
+    background: var(--color-danger);
+    color: #fff;
+  }
+
+  /* ── Status badge pills ── */
+  .badge-success {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold;
+    background: var(--color-success-bg);
+    color: var(--color-success);
+  }
+  .badge-danger {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold;
+    background: var(--color-danger-bg);
+    color: var(--color-danger);
+  }
+  .badge-warning {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold;
+    background: var(--color-warning-bg);
+    color: #92400E;
+  }
+  .badge-info {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold;
+    background: var(--color-info-bg);
+    color: var(--color-info);
+  }
+  .badge-brand {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold;
+    background: var(--brand-primary-soft);
+    color: var(--brand-primary);
+  }
+  .badge-gold {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold;
+    background: var(--brand-gold-soft);
+    color: var(--brand-gold-dark);
+    border: 1px solid var(--brand-gold-border);
+  }
+
+  /* ── Card shell ── */
+  .card-base {
+    @apply bg-white rounded-xl;
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* ── Table header row ── */
+  .table-head-brand th {
+    background-color: var(--brand-primary-muted) !important;
+    color: var(--brand-primary-text) !important;
+    border-bottom: 1px solid var(--brand-primary-border) !important;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* ── Form input focus ── */
+  .input-brand:focus {
+    outline: none;
+    border-color: var(--brand-primary) !important;
+    box-shadow: var(--focus-ring) !important;
+  }
+}
+
+@layer utilities {
+  .font-display { font-family: 'Cormorant Garamond', Georgia, serif; }
+  .font-mono-data { font-family: 'IBM Plex Mono', monospace; }
+}

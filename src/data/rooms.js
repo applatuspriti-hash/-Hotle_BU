@@ -1,0 +1,56 @@
+// rackDates: next 7 days from today (static for demo)
+export const rackDates = [
+  '2026-06-13', '2026-06-14', '2026-06-15', '2026-06-16',
+  '2026-06-17', '2026-06-18', '2026-06-19',
+]
+
+export const rooms = [
+  { id: 'RM-101', number: '101', floor: 1, typeId: 'RT-01', status: 'available',  hkStatus: 'clean',     view: 'Ocean',  notes: '' },
+  { id: 'RM-102', number: '102', floor: 1, typeId: 'RT-01', status: 'occupied',   hkStatus: 'dirty',     view: 'Ocean',  notes: 'DND since 09:00' },
+  { id: 'RM-103', number: '103', floor: 1, typeId: 'RT-05', status: 'available',  hkStatus: 'inspected', view: 'Garden', notes: '' },
+  { id: 'RM-104', number: '104', floor: 1, typeId: 'RT-05', status: 'due_in',     hkStatus: 'ready',     view: 'Garden', notes: 'VIP arrival 15:30' },
+  { id: 'RM-105', number: '105', floor: 1, typeId: 'RT-01', status: 'out_of_order', hkStatus: 'deep_clean', view: 'Ocean', notes: 'AC unit replacement' },
+  { id: 'RM-201', number: '201', floor: 2, typeId: 'RT-01', status: 'occupied',   hkStatus: 'dirty',     view: 'Ocean',  notes: '' },
+  { id: 'RM-202', number: '202', floor: 2, typeId: 'RT-01', status: 'due_out',    hkStatus: 'dirty',     view: 'Ocean',  notes: 'Late checkout requested' },
+  { id: 'RM-203', number: '203', floor: 2, typeId: 'RT-02', status: 'reserved',   hkStatus: 'clean',     view: 'Ocean',  notes: '' },
+  { id: 'RM-204', number: '204', floor: 2, typeId: 'RT-02', status: 'available',  hkStatus: 'ready',     view: 'Ocean',  notes: '' },
+  { id: 'RM-205', number: '205', floor: 2, typeId: 'RT-05', status: 'occupied',   hkStatus: 'cleaning',  view: 'Garden', notes: '' },
+  { id: 'RM-301', number: '301', floor: 3, typeId: 'RT-02', status: 'due_in',     hkStatus: 'ready',     view: 'Ocean',  notes: 'Honeymoon setup' },
+  { id: 'RM-302', number: '302', floor: 3, typeId: 'RT-02', status: 'occupied',   hkStatus: 'clean',     view: 'Ocean',  notes: '' },
+  { id: 'RM-303', number: '303', floor: 3, typeId: 'RT-06', status: 'available',  hkStatus: 'inspected', view: 'Ocean',  notes: '' },
+  { id: 'RM-304', number: '304', floor: 3, typeId: 'RT-06', status: 'reserved',   hkStatus: 'clean',     view: 'Ocean',  notes: 'Family group booking' },
+  { id: 'RM-305', number: '305', floor: 3, typeId: 'RT-05', status: 'blocked',    hkStatus: 'clean',     view: 'Garden', notes: 'Held for tour group' },
+  { id: 'RM-401', number: '401', floor: 4, typeId: 'RT-02', status: 'occupied',   hkStatus: 'dirty',     view: 'Ocean',  notes: '' },
+  { id: 'RM-402', number: '402', floor: 4, typeId: 'RT-02', status: 'available',  hkStatus: 'clean',     view: 'Ocean',  notes: '' },
+  { id: 'RM-403', number: '403', floor: 4, typeId: 'RT-03', status: 'occupied',   hkStatus: 'clean',     view: 'Ocean',  notes: 'VIP — Diamond' },
+  { id: 'RM-404', number: '404', floor: 4, typeId: 'RT-03', status: 'due_out',    hkStatus: 'dirty',     view: 'Ocean',  notes: '' },
+  { id: 'RM-501', number: '501', floor: 5, typeId: 'RT-03', status: 'available',  hkStatus: 'ready',     view: 'Ocean',  notes: '' },
+  { id: 'RM-502', number: '502', floor: 5, typeId: 'RT-03', status: 'out_of_service', hkStatus: 'deep_clean', view: 'Ocean', notes: 'Pool pump maintenance' },
+  { id: 'PH-01',  number: 'PH', floor: 6, typeId: 'RT-04', status: 'occupied',   hkStatus: 'clean',     view: 'Panoramic', notes: 'Sheikh Al-Rashid — ultra-VIP' },
+]
+
+// 7-day rack data per room
+export const rackData = {
+  'RM-101': ['available','available','due_in','occupied','occupied','due_out','available'],
+  'RM-102': ['occupied','due_out','available','available','due_in','occupied','occupied'],
+  'RM-103': ['available','due_in','occupied','occupied','occupied','due_out','available'],
+  'RM-104': ['due_in','occupied','occupied','due_out','available','available','reserved'],
+  'RM-105': ['out_of_order','out_of_order','out_of_order','out_of_order','available','available','available'],
+  'RM-201': ['occupied','occupied','due_out','available','due_in','occupied','occupied'],
+  'RM-202': ['due_out','available','available','reserved','reserved','due_in','occupied'],
+  'RM-203': ['reserved','reserved','due_in','occupied','occupied','occupied','due_out'],
+  'RM-204': ['available','available','available','due_in','occupied','due_out','available'],
+  'RM-205': ['occupied','due_out','available','available','available','due_in','occupied'],
+  'RM-301': ['due_in','occupied','occupied','due_out','available','available','due_in'],
+  'RM-302': ['occupied','occupied','occupied','due_out','available','reserved','reserved'],
+  'RM-303': ['available','reserved','reserved','due_in','occupied','occupied','due_out'],
+  'RM-304': ['reserved','reserved','reserved','due_in','occupied','occupied','due_out'],
+  'RM-305': ['blocked','blocked','blocked','blocked','blocked','available','available'],
+  'RM-401': ['occupied','due_out','available','available','reserved','due_in','occupied'],
+  'RM-402': ['available','due_in','occupied','occupied','due_out','available','available'],
+  'RM-403': ['occupied','occupied','occupied','occupied','occupied','due_out','available'],
+  'RM-404': ['due_out','available','available','due_in','occupied','occupied','due_out'],
+  'RM-501': ['available','available','reserved','due_in','occupied','occupied','due_out'],
+  'RM-502': ['out_of_service','out_of_service','out_of_service','available','available','available','available'],
+  'PH-01':  ['occupied','occupied','occupied','occupied','occupied','occupied','due_out'],
+}
