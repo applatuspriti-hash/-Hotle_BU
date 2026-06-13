@@ -1,21 +1,25 @@
 import { useState } from 'react'
+import { FilePlus } from 'lucide-react'
 import PageHeader from '@/components/shared/PageHeader'
 import FilterBar from '@/components/shared/FilterBar'
 import StatusBadge from '@/components/shared/StatusBadge'
 import EmptyState from '@/components/shared/EmptyState'
 import FolioDetailModal from '@/components/billing/FolioDetailModal'
+import NewFolioPanel from '@/components/billing/NewFolioPanel'
 import Avatar from '@/components/ui/Avatar'
+import Button from '@/components/ui/Button'
 import { Table, THead, Th, TBody, Tr, Td } from '@/components/ui/Table'
-import { folios } from '@/data/billing'
-import { guests } from '@/data/guests'
+import { useData } from '@/context/DataContext'
 import { FOLIO_STATUS } from '@/constants/statuses'
 import { formatCurrency } from '@/lib/utils'
 
 const statusOpts = [{ value: 'all', label: 'All' }, ...Object.entries(FOLIO_STATUS).map(([v, { label }]) => ({ value: v, label }))]
 
 export default function Billing() {
+  const { folios, guests } = useData()
   const [status, setStatus] = useState('all')
-  const [selected, setSelected] = useState(null)
+  const [selectedId, setSelectedId] = useState(null)
+  const [newOpen, setNewOpen] = useState(false)
 
   const guestById = (id) => guests.find(g => g.id === id)
 
@@ -23,7 +27,15 @@ export default function Billing() {
 
   return (
     <div>
-      <PageHeader eyebrow="Business" title="Billing & Folios" />
+      <PageHeader
+        eyebrow="Business"
+        title="Billing & Folios"
+        action={
+          <Button variant="gold" size="sm" onClick={() => setNewOpen(true)}>
+            <FilePlus size={13} /> New Folio
+          </Button>
+        }
+      />
 
       <FilterBar
         className="mb-4"
@@ -51,7 +63,7 @@ export default function Billing() {
             {filtered.map(f => {
               const g = guestById(f.guestId)
               return (
-                <Tr key={f.id} onClick={() => setSelected(f)}>
+                <Tr key={f.id} onClick={() => setSelectedId(f.id)}>
                   <Td><span className="font-mono-data text-xs text-ink/60">{f.id}</span></Td>
                   <Td><span className="font-mono-data text-xs text-ink/50">{f.reservationId}</span></Td>
                   <Td>
@@ -75,7 +87,8 @@ export default function Billing() {
         </Table>
       </div>
 
-      <FolioDetailModal folio={selected} onClose={() => setSelected(null)} />
+      <FolioDetailModal folioId={selectedId} onClose={() => setSelectedId(null)} />
+      <NewFolioPanel open={newOpen} onClose={() => setNewOpen(false)} />
     </div>
   )
 }

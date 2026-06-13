@@ -7,6 +7,7 @@ import EmptyState from '@/components/shared/EmptyState'
 import AddStaffPanel from '@/components/staff/AddStaffPanel'
 import Avatar from '@/components/ui/Avatar'
 import Button from '@/components/ui/Button'
+import ConfirmModal from '@/components/ui/ConfirmModal'
 import { Table, THead, Th, TBody, Tr, Td } from '@/components/ui/Table'
 import { useData } from '@/context/DataContext'
 import { STAFF_STATUS } from '@/constants/statuses'
@@ -24,6 +25,7 @@ export default function Staff() {
   const [status, setStatus] = useState('all')
   const [addOpen,    setAddOpen]    = useState(false)
   const [editMember, setEditMember] = useState(null)
+  const [deleteTarget, setDeleteTarget] = useState(null)
 
   const filtered = staff.filter(s => {
     if (dept   !== 'all' && s.department !== dept)   return false
@@ -97,7 +99,7 @@ export default function Staff() {
                         <Pencil size={13} />
                       </button>
                       <button
-                        onClick={() => { if (confirm(`Remove ${s.name}?`)) deleteStaff(s.id) }}
+                        onClick={() => setDeleteTarget(s)}
                         className="p-1.5 rounded text-ink/30 hover:text-bordeaux hover:bg-bordeaux-light transition-colors"
                         title="Remove"
                       >
@@ -114,6 +116,14 @@ export default function Staff() {
 
       <AddStaffPanel open={addOpen}       onClose={() => setAddOpen(false)} />
       <AddStaffPanel open={!!editMember}  onClose={() => setEditMember(null)} existing={editMember} />
+      <ConfirmModal
+        open={!!deleteTarget}
+        onClose={() => setDeleteTarget(null)}
+        onConfirm={() => deleteStaff(deleteTarget.id)}
+        title="Remove Staff Member"
+        message={`Remove ${deleteTarget?.name} from the directory? This cannot be undone.`}
+        confirmLabel="Remove"
+      />
     </div>
   )
 }

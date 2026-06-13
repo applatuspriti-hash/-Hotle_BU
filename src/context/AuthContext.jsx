@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from 'react'
+import { createContext, useContext, useState, useEffect } from 'react'
 
 const USERS = [
   {
@@ -27,8 +27,23 @@ const USERS = [
 const AuthContext = createContext(null)
 
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null)
+  const [user, setUser] = useState(() => {
+    try {
+      const saved = localStorage.getItem('lumiere_user')
+      return saved ? JSON.parse(saved) : null
+    } catch {
+      return null
+    }
+  })
   const [error, setError] = useState('')
+
+  useEffect(() => {
+    if (user) {
+      localStorage.setItem('lumiere_user', JSON.stringify(user))
+    } else {
+      localStorage.removeItem('lumiere_user')
+    }
+  }, [user])
 
   function login(email, password) {
     const found = USERS.find(

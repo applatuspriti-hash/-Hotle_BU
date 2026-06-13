@@ -9,6 +9,7 @@ import GuestProfileModal from '@/components/guests/GuestProfileModal'
 import AddGuestPanel from '@/components/guests/AddGuestPanel'
 import Avatar from '@/components/ui/Avatar'
 import Button from '@/components/ui/Button'
+import ConfirmModal from '@/components/ui/ConfirmModal'
 import { Table, THead, Th, TBody, Tr, Td } from '@/components/ui/Table'
 import { useData } from '@/context/DataContext'
 import { formatCurrency } from '@/lib/utils'
@@ -20,9 +21,10 @@ export default function Guests() {
   const { guests, deleteGuest } = useData()
   const [search, setSearch] = useState('')
   const [tier, setTier] = useState('all')
-  const [viewGuest, setViewGuest]   = useState(null)
-  const [editGuest, setEditGuest]   = useState(null)
-  const [addOpen, setAddOpen]       = useState(false)
+  const [viewGuest, setViewGuest]       = useState(null)
+  const [editGuest, setEditGuest]       = useState(null)
+  const [addOpen, setAddOpen]           = useState(false)
+  const [deleteTarget, setDeleteTarget] = useState(null)
 
   const filtered = guests.filter(g => {
     if (tier !== 'all' && g.vipTier !== tier) return false
@@ -102,7 +104,7 @@ export default function Guests() {
                       <Pencil size={13} />
                     </button>
                     <button
-                      onClick={() => { if (confirm(`Delete ${g.firstName} ${g.lastName}?`)) deleteGuest(g.id) }}
+                      onClick={() => setDeleteTarget(g)}
                       className="p-1.5 rounded text-ink/30 hover:text-bordeaux hover:bg-bordeaux-light transition-colors"
                       title="Delete"
                     >
@@ -119,6 +121,13 @@ export default function Guests() {
       <GuestProfileModal guest={viewGuest} onClose={() => setViewGuest(null)} />
       <AddGuestPanel open={addOpen}    onClose={() => setAddOpen(false)} />
       <AddGuestPanel open={!!editGuest} onClose={() => setEditGuest(null)} existing={editGuest} />
+      <ConfirmModal
+        open={!!deleteTarget}
+        onClose={() => setDeleteTarget(null)}
+        onConfirm={() => deleteGuest(deleteTarget.id)}
+        title="Delete Guest"
+        message={`Delete ${deleteTarget?.firstName} ${deleteTarget?.lastName}? This cannot be undone.`}
+      />
     </div>
   )
 }

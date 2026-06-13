@@ -5,6 +5,7 @@ import SearchInput from '@/components/shared/SearchInput'
 import EmptyState from '@/components/shared/EmptyState'
 import StatusBadge from '@/components/shared/StatusBadge'
 import ReservationDetailModal from '@/components/reservations/ReservationDetailModal'
+import ConfirmModal from '@/components/ui/ConfirmModal'
 import { Table, THead, Th, TBody, Tr, Td } from '@/components/ui/Table'
 import { Tabs } from '@/components/ui/Tabs'
 import { useData } from '@/context/DataContext'
@@ -19,9 +20,10 @@ const STATUS_TABS = [
 
 export default function Reservations() {
   const { reservations, guests, rooms, deleteReservation } = useData()
-  const [tab,      setTab]      = useState('all')
-  const [search,   setSearch]   = useState('')
-  const [selected, setSelected] = useState(null)
+  const [tab,          setTab]          = useState('all')
+  const [search,       setSearch]       = useState('')
+  const [selected,     setSelected]     = useState(null)
+  const [deleteTarget, setDeleteTarget] = useState(null)
 
   const guestById = (id) => guests.find(g => g.id === id)
   const roomById  = (id) => rooms.find(r => r.id === id)
@@ -91,7 +93,7 @@ export default function Reservations() {
                   <Td><StatusBadge domain="reservation" status={r.status} /></Td>
                   <Td>
                     <button
-                      onClick={e => { e.stopPropagation(); if (confirm('Delete this reservation?')) deleteReservation(r.id) }}
+                      onClick={e => { e.stopPropagation(); setDeleteTarget(r) }}
                       className="p-1.5 rounded text-ink/20 hover:text-bordeaux hover:bg-bordeaux-light transition-colors"
                       title="Delete"
                     >
@@ -106,6 +108,13 @@ export default function Reservations() {
       </div>
 
       <ReservationDetailModal reservation={selected} onClose={() => setSelected(null)} />
+      <ConfirmModal
+        open={!!deleteTarget}
+        onClose={() => setDeleteTarget(null)}
+        onConfirm={() => deleteReservation(deleteTarget.id)}
+        title="Delete Reservation"
+        message={`Delete reservation ${deleteTarget?.id}? This cannot be undone.`}
+      />
     </div>
   )
 }

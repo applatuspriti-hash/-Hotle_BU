@@ -1,21 +1,18 @@
-import { reservations } from '@/data/reservations'
-import { guests } from '@/data/guests'
-import { rooms } from '@/data/rooms'
+import { useData } from '@/context/DataContext'
 import Avatar from '@/components/ui/Avatar'
 import StatusBadge from '@/components/shared/StatusBadge'
 import { formatShortDate } from '@/lib/utils'
 
 const TODAY = '2026-06-13'
 
-function guestById(id) { return guests.find(g => g.id === id) }
-function roomById(id) { return rooms.find(r => r.id === id) }
-
 export default function ArrivalsList() {
-  const arrivals = reservations.filter(r => r.checkIn === TODAY && r.status === 'due_in')
-  const departures = reservations.filter(r => r.checkOut === TODAY && r.status === 'due_out')
+  const { reservations, guests, rooms } = useData()
+
+  const arrivals   = reservations.filter(r => r.checkIn  === TODAY && ['confirmed', 'due_in'].includes(r.status))
+  const departures = reservations.filter(r => r.checkOut === TODAY && ['checked_in', 'due_out'].includes(r.status))
 
   const rows = [
-    ...arrivals.map(r => ({ ...r, _type: 'arrival' })),
+    ...arrivals.map(r   => ({ ...r, _type: 'arrival' })),
     ...departures.map(r => ({ ...r, _type: 'departure' })),
   ]
 
@@ -25,8 +22,8 @@ export default function ArrivalsList() {
         <p className="py-8 text-center text-sm text-ink/30">No arrivals or departures today.</p>
       )}
       {rows.map(r => {
-        const guest = guestById(r.guestId)
-        const room = roomById(r.roomId)
+        const guest = guests.find(g => g.id === r.guestId)
+        const room  = rooms.find(rm => rm.id === r.roomId)
         return (
           <div key={r.id} className="flex items-center gap-3 py-3 px-1">
             <Avatar firstName={guest?.firstName} lastName={guest?.lastName} size="sm" />
